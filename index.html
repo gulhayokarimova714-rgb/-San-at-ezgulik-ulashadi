@@ -1,0 +1,1659 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Искусство несёт добро — San'at ezgulik ulashadi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+              serif: ["Playfair Display", "serif"],
+            },
+            colors: {
+              cream: {
+                50: "#FDFBF7",
+                100: "#F8F3E9",
+                200: "#EFE5D1",
+                300: "#E2D0B1",
+              },
+              amberwarm: {
+                500: "#D97706",
+                600: "#B45309",
+                700: "#92400E",
+              },
+              sage: {
+                100: "#EBF2EC",
+                200: "#D3E2D5",
+                600: "#2E6F65",
+                700: "#1F524A",
+              },
+              espresso: {
+                800: "#3D2B1F",
+                900: "#2A1D15",
+                950: "#19100B",
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      @keyframes pulse-ring {
+        0% {
+          transform: scale(0.97);
+          box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.55);
+        }
+        70% {
+          transform: scale(1.02);
+          box-shadow: 0 0 0 10px rgba(217, 119, 6, 0);
+        }
+        100% {
+          transform: scale(0.97);
+          box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+        }
+      }
+
+      .speaking-indicator {
+        animation: pulse-ring 1.5s infinite ease-in-out;
+      }
+
+      .card-hover {
+        transition:
+          transform 0.25s ease,
+          box-shadow 0.25s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 14px 28px -10px rgba(42, 29, 21, 0.14);
+      }
+
+      @media print {
+        header,
+        footer,
+        main > section:not(#cert-print-zone),
+        #prompter-modal,
+        #toast-container,
+        .no-print {
+          display: none !important;
+        }
+        #cert-modal {
+          position: static !important;
+          background: transparent !important;
+          backdrop-filter: none !important;
+          display: block !important;
+          padding: 0 !important;
+        }
+        #cert-print-zone {
+          box-shadow: none !important;
+          max-width: 100% !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body
+    class="bg-cream-50 text-espresso-900 font-sans antialiased selection:bg-amber-200 selection:text-espresso-900"
+  >
+    <div
+      id="toast-container"
+      class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"
+    ></div>
+
+    <!-- Yuqori navigatsiya -->
+    <header
+      class="sticky top-0 z-40 bg-cream-50/90 backdrop-blur-md border-b border-cream-200"
+    >
+      <div
+        class="max-w-6xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4"
+      >
+        <div class="flex items-center gap-3">
+          <div
+            class="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-500 to-sage-700 flex items-center justify-center text-white shadow-sm"
+          >
+            <svg
+              class="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+              />
+            </svg>
+          </div>
+          <div>
+            <span
+              class="block text-xs font-semibold uppercase tracking-wider text-amberwarm-600"
+            >
+              Darslik 58-bet • Bir kishilik chiqish (Соло)
+            </span>
+            <h1
+              class="font-serif font-bold text-base sm:text-lg text-espresso-900 leading-tight"
+            >
+              Искусство несёт добро • San'at ezgulik ulashadi
+            </h1>
+          </div>
+        </div>
+
+        <div
+          class="flex items-center bg-cream-200/70 p-1 rounded-2xl border border-cream-300/60"
+          role="group"
+          aria-label="Tilni tanlash"
+        >
+          <button
+            type="button"
+            onclick="setLanguage('both')"
+            id="btn-lang-both"
+            class="lang-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-espresso-900 shadow-sm"
+          >
+            Ikki tilda
+          </button>
+          <button
+            type="button"
+            onclick="setLanguage('ru')"
+            id="btn-lang-ru"
+            class="lang-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-espresso-800 hover:text-espresso-900"
+          >
+            Русский
+          </button>
+          <button
+            type="button"
+            onclick="setLanguage('uz')"
+            id="btn-lang-uz"
+            class="lang-btn px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all text-espresso-800 hover:text-espresso-900"
+          >
+            O'zbekcha
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-14">
+      <!-- 1. SOLO NUTQ VA OVOZLI PANEL -->
+      <section
+        class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-cream-100 via-cream-50 to-amber-50/70 border border-cream-200 p-6 sm:p-10 shadow-sm"
+      >
+        <div
+          class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-amber-200/30 blur-3xl pointer-events-none"
+        ></div>
+        <div
+          class="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-sage-200/40 blur-3xl pointer-events-none"
+        ></div>
+
+        <div
+          class="relative z-10 flex flex-col lg:flex-row gap-8 items-start lg:items-center justify-between"
+        >
+          <div class="space-y-4 max-w-2xl">
+            <div
+              class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-700 text-xs sm:text-sm font-semibold border border-sage-200"
+            >
+              <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+              <span>Bir kishi nutqi • Выступление одного ученика</span>
+            </div>
+
+            <h2
+              class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-espresso-900 leading-tight"
+            >
+              Искусство несёт добро <br />
+              <span class="text-amberwarm-600 text-2xl sm:text-3xl lg:text-4xl"
+                >San'at ezgulik ulashadi</span
+              >
+            </h2>
+
+            <p
+              class="text-sm sm:text-base text-espresso-800/80 leading-relaxed"
+            >
+              <span class="lang-uz block"
+                >Yakka o‘quvchi sifatida sinf oldida ravon va ishonchli so‘zlash
+                uchun tayyor nutq, soddalashtirilgan eskiz g‘oyalari va ovozli
+                mashq yordamchisi.</span
+              >
+              <span class="lang-ru block mt-1"
+                >Готовая речь для сольного выступления перед классом, понятные
+                идеи рисунков для одного ученика и голосовой помощник для
+                тренировки.</span
+              >
+            </p>
+
+            <div
+              class="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold text-espresso-800/80"
+            >
+              <span
+                id="speech-stats-ru"
+                class="lang-ru px-3 py-1.5 rounded-xl bg-white/80 border border-cream-200"
+              >
+                RU: ~56 so'z • ~30 soniya o'qish
+              </span>
+              <span
+                id="speech-stats-uz"
+                class="lang-uz px-3 py-1.5 rounded-xl bg-white/80 border border-cream-200"
+              >
+                UZ: ~52 so'z • ~32 soniya o'qish
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-2">
+              <span class="text-xs font-semibold text-espresso-800/75 mr-1"
+                >Nutq uzunligi:</span
+              >
+              <button
+                type="button"
+                onclick="setSpeechMode('short')"
+                id="mode-short"
+                class="speech-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-espresso-800 border border-cream-300 hover:bg-cream-100 transition"
+              >
+                Qisqa (15s)
+              </button>
+              <button
+                type="button"
+                onclick="setSpeechMode('medium')"
+                id="mode-medium"
+                class="speech-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-espresso-900 text-white border border-espresso-900 transition"
+              >
+                O'rtacha (30s)
+              </button>
+              <button
+                type="button"
+                onclick="setSpeechMode('full')"
+                id="mode-full"
+                class="speech-mode-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-white text-espresso-800 border border-cream-300 hover:bg-cream-100 transition"
+              >
+                To'liq (45s)
+              </button>
+              <button
+                type="button"
+                onclick="openTeleprompter()"
+                class="ml-auto sm:ml-2 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-amber-100 text-amberwarm-700 border border-amber-300 hover:bg-amber-200 transition flex items-center gap-1.5"
+              >
+                <span>📜 Suflyor rejimi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Boshqaruv paneli -->
+          <div
+            class="w-full lg:w-72 flex flex-col gap-3 bg-white/85 backdrop-blur-sm p-4 sm:p-5 rounded-3xl border border-cream-200 shadow-sm"
+          >
+            <div
+              class="text-xs font-semibold uppercase tracking-wider text-espresso-800/70 flex items-center justify-between gap-2"
+            >
+              <span>Ovozli mashq / Озвучка</span>
+              <span
+                id="rate-label"
+                class="text-[11px] font-bold text-amberwarm-700 bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200"
+                >0.95x</span
+              >
+            </div>
+
+            <input
+              type="range"
+              id="speech-rate"
+              min="0.7"
+              max="1.25"
+              step="0.05"
+              value="0.95"
+              oninput="updateRateLabel()"
+              class="w-full accent-amberwarm-600 cursor-pointer"
+              aria-label="Ovoz tezligi"
+            />
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onclick="copyElementText('main-ru')"
+                class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amberwarm-700 border border-amber-200 font-semibold text-xs transition active:scale-95"
+              >
+                <span>📋 RU</span>
+              </button>
+              <button
+                type="button"
+                onclick="copyElementText('main-uz')"
+                class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-sage-100/80 hover:bg-sage-200 text-sage-700 border border-sage-200 font-semibold text-xs transition active:scale-95"
+              >
+                <span>📋 UZ</span>
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="copyBothSpeeches()"
+              class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-espresso-900 hover:bg-espresso-800 text-cream-50 font-semibold text-xs shadow-sm transition active:scale-95"
+            >
+              <span>Barchasini nusxalash (RU + UZ)</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="speakText('main-ru', 'ru-RU', this)"
+              class="tts-btn flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-amberwarm-600 hover:bg-amberwarm-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+            >
+              <span>▶ Озвучить RU</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="speakText('main-uz', 'uz-UZ', this)"
+              class="tts-btn flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm shadow-sm transition active:scale-95"
+            >
+              <span>▶ Ovozda o'qish UZ</span>
+            </button>
+
+            <button
+              type="button"
+              onclick="stopSpeech()"
+              class="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-cream-200 hover:bg-cream-300 text-espresso-900 font-medium text-xs transition"
+            >
+              <span>⏹ To'xtatish / Стоп</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Nutq kartochkalari -->
+        <div class="relative z-10 mt-8 grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div
+            class="lang-ru bg-white rounded-3xl p-6 border border-cream-200 shadow-sm space-y-3"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="px-3 py-1 rounded-xl bg-amber-100 text-amberwarm-700 text-xs font-bold"
+                >РУССКАЯ РЕЧЬ (СОЛО)</span
+              >
+              <button
+                type="button"
+                onclick="copyElementText('main-ru')"
+                class="text-xs font-semibold text-espresso-800/80 hover:text-amberwarm-600 px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-amber-100 transition"
+              >
+                Copy speech
+              </button>
+            </div>
+            <p
+              id="main-ru"
+              class="text-base sm:text-lg text-espresso-900 leading-relaxed"
+            >
+              Проект «Искусство несёт добро» напоминает нам о том, что даже
+              простые повседневные поступки способны приносить радость
+              окружающим. Доброта проявляется не только в больших делах, но и в
+              небольшом внимании и заботе. Помощь старшим, забота о природе,
+              поддержка тех, кто в этом нуждается, или просто доброе слово
+              укрепляют доверие и тепло между людьми. Каждое хорошее дело служит
+              примером и делает мир светлее и добрее.
+            </p>
+          </div>
+
+          <div
+            class="lang-uz bg-white rounded-3xl p-6 border border-cream-200 shadow-sm space-y-3"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span
+                class="px-3 py-1 rounded-xl bg-sage-100 text-sage-700 text-xs font-bold"
+                >O'ZBEKCHA NUTQ (YAKKA CHIQISH)</span
+              >
+              <button
+                type="button"
+                onclick="copyElementText('main-uz')"
+                class="text-xs font-semibold text-espresso-800/80 hover:text-sage-700 px-3 py-1.5 rounded-xl bg-cream-100 hover:bg-sage-100 transition"
+              >
+                Copy speech
+              </button>
+            </div>
+            <p
+              id="main-uz"
+              class="text-base sm:text-lg text-espresso-900 leading-relaxed"
+            >
+              «San’at ezgulik ulashadi» loyihasi bizga eng oddiy kundalik ishlar
+              ham atrofimizdagilarga quvonch ulasha olishini eslatadi. Yaxshilik
+              faqat katta ishlarda emas, balki kichik e’tibor va g‘amxo‘rlikda
+              ham namoyon bo‘ladi. Kattalarga yordam berish, tabiatga
+              g‘amxo‘rlik qilish, muhtojlarni qo‘llab-quvvatlash yoki shunchaki
+              yaxshi so‘z aytish insonlar o‘rtasida ishonch va mehrni
+              mustahkamlaydi. Har bir ezgu ish o‘rnak bo‘ladi va dunyoni yanada
+              yorug‘roq hamda mehribonroq qiladi.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. 3 BOSQICHLI REJA -->
+      <section
+        class="bg-white rounded-3xl border border-cream-200 p-6 sm:p-8 shadow-sm"
+      >
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6"
+        >
+          <div>
+            <span
+              class="text-xs font-bold uppercase tracking-wider text-amberwarm-600"
+            >
+              Sahnada o'zini tutish • План сольного выступления
+            </span>
+            <h3
+              class="font-serif text-xl sm:text-2xl font-bold text-espresso-900 mt-0.5"
+            >
+              3 bosqichli tayyorlanish tartibi • 3 шага к уверенной речи
+            </h3>
+          </div>
+          <span
+            class="text-xs font-semibold px-3 py-1.5 rounded-xl bg-sage-100 text-sage-700"
+          >
+            1 o'quvchi uchun mo'ljallangan
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div
+            class="p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2"
+          >
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amberwarm-700 text-xs font-bold"
+              >1-QADAM • KIRISH</span
+            >
+            <h4 class="font-serif font-bold text-base text-espresso-900">
+              Salomlashuv va mavzu
+            </h4>
+            <p class="text-xs text-espresso-800/80 leading-relaxed">
+              <span class="lang-uz block"
+                >Sinfga qarab tabassum bilan salomlashing va «San’at ezgulik
+                ulashadi» loyihasi maqsadini ayting.</span
+              >
+              <span class="lang-ru block mt-1"
+                >Уверенно поприветствуй класс и обозначь главную мысль проекта
+                «Искусство несёт добро».</span
+              >
+            </p>
+          </div>
+
+          <div
+            class="p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2"
+          >
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-sage-100 text-sage-700 text-xs font-bold"
+              >2-QADAM • ASOSIY QISM</span
+            >
+            <h4 class="font-serif font-bold text-base text-espresso-900">
+              3 ta eskizni ko'rsatish
+            </h4>
+            <p class="text-xs text-espresso-800/80 leading-relaxed">
+              <span class="lang-uz block"
+                >Tabiat, g‘amxo‘rlik va yaxshi so‘z eskizlarini ko‘rsatib, har
+                biridagi ezgu ma’noni tushuntiring.</span
+              >
+              <span class="lang-ru block mt-1"
+                >Покажи три эскиза — природу, заботу и доброе слово — и объясни
+                смысл каждого.</span
+              >
+            </p>
+          </div>
+
+          <div
+            class="p-5 rounded-2xl bg-cream-50 border border-cream-200 space-y-2"
+          >
+            <span
+              class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 text-amberwarm-700 text-xs font-bold"
+              >3-QADAM • XULOSA</span
+            >
+            <h4 class="font-serif font-bold text-base text-espresso-900">
+              Yakuniy hikmatli fikr
+            </h4>
+            <p class="text-xs text-espresso-800/80 leading-relaxed">
+              <span class="lang-uz block"
+                >Kichik amallar ham dunyoni o‘zgartirishini ta’kidlab, nutqni
+                iliq xulosa bilan yakunlang.</span
+              >
+              <span class="lang-ru block mt-1"
+                >Подчеркни, что даже малые дела меняют мир, и заверши
+                выступление тёплым выводом.</span
+              >
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. 3 TA ESKIZ -->
+      <section class="space-y-6">
+        <div
+          class="flex flex-col sm:flex-row sm:items-end justify-between gap-2"
+        >
+          <div>
+            <span
+              class="text-xs font-bold uppercase tracking-wider text-sage-600"
+            >
+              Solo chizmachilik g'oyalari • 3 эскиза для одного ученика
+            </span>
+            <h3
+              class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 mt-1"
+            >
+              Ezgulik eskizlari va shiorlar • Эскизы и девизы доброты
+            </h3>
+          </div>
+          <p class="text-sm text-espresso-800/75">
+            Bitta o‘quvchi albom varag‘iga oson chiza oladigan 3 ta aniq g‘oya
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <article
+            class="card-hover bg-white rounded-3xl border border-cream-200 overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="h-48 bg-gradient-to-b from-sky-100 via-amber-50 to-sage-100 relative flex items-center justify-center p-4"
+              >
+                <svg viewBox="0 0 360 170" class="w-full h-full">
+                  <circle
+                    cx="290"
+                    cy="40"
+                    r="22"
+                    fill="#FBBF24"
+                    opacity="0.9"
+                  />
+                  <path
+                    d="M0 130 Q90 100 185 128 T360 120 L360 170 L0 170 Z"
+                    fill="#86EFAC"
+                  />
+                  <path
+                    d="M0 146 Q170 122 360 148 L360 170 L0 170 Z"
+                    fill="#2E6F65"
+                  />
+                  <rect
+                    x="115"
+                    y="92"
+                    width="6"
+                    height="32"
+                    rx="2"
+                    fill="#78350F"
+                  />
+                  <circle cx="118" cy="82" r="20" fill="#22C55E" />
+                  <circle cx="106" cy="88" r="13" fill="#16A34A" />
+                  <circle cx="130" cy="88" r="13" fill="#4ADE80" />
+                  <path
+                    d="M235 135 L235 108"
+                    stroke="#15803D"
+                    stroke-width="3"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="235" cy="103" r="9" fill="#F43F5E" />
+                  <circle cx="235" cy="103" r="3" fill="#FDE047" />
+                  <circle cx="262" cy="130" r="9" fill="#F59E0B" />
+                </svg>
+                <span
+                  class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-white/90 text-xs font-bold text-espresso-900 shadow-sm"
+                >
+                  1-eskiz • Эскиз 1
+                </span>
+              </div>
+
+              <div class="p-6 space-y-3">
+                <h4 class="font-serif text-lg font-bold text-espresso-900">
+                  Tabiat va uyg'unlik • Природа и натюрморт
+                </h4>
+                <p
+                  id="sketch-1-ru"
+                  class="lang-ru text-sm font-semibold text-amberwarm-700 bg-amber-50/90 p-3 rounded-2xl border border-amber-200/70"
+                >
+                  «Доброта спасёт мир».
+                </p>
+                <p
+                  id="sketch-1-uz"
+                  class="lang-uz text-sm font-semibold text-sage-700 bg-sage-100/70 p-3 rounded-2xl border border-sage-200/70"
+                >
+                  «Yaxshilik dunyoni qutqaradi».
+                </p>
+                <div
+                  class="text-xs text-espresso-800/85 bg-cream-50 p-3.5 rounded-2xl border border-cream-200 space-y-1"
+                >
+                  <span class="font-bold text-espresso-900 block"
+                    >Chizish bo'yicha maslahat (1 o'quvchi uchun):</span
+                  >
+                  <span class="lang-ru block"
+                    >Нарисуй яркое солнце, зелёный росток и пару цветов на
+                    переднем плане — композиция простая и тёплая.</span
+                  >
+                  <span class="lang-uz block"
+                    >Old planda yorqin quyosh, yashil nihol va ikkita gul
+                    chizing — bitta o‘quvchi uchun juda oson va chiroyli
+                    chiqadi.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-1 flex gap-2">
+              <button
+                type="button"
+                onclick="speakText('sketch-1-ru', 'ru-RU', this)"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amberwarm-700 font-semibold text-xs transition"
+              >
+                🔊 RU
+              </button>
+              <button
+                type="button"
+                onclick="speakText('sketch-1-uz', 'uz-UZ', this)"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold text-xs transition"
+              >
+                🔊 UZ
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="card-hover bg-white rounded-3xl border border-cream-200 overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="h-48 bg-gradient-to-b from-amber-50 via-orange-50 to-cream-200 relative flex items-center justify-center p-4"
+              >
+                <svg viewBox="0 0 360 170" class="w-full h-full">
+                  <path
+                    d="M180 48 C168 32 142 36 142 56 C142 74 180 96 180 96 C180 96 218 74 218 56 C218 36 192 32 180 48 Z"
+                    fill="#F43F5E"
+                    opacity="0.85"
+                  />
+                  <path
+                    d="M125 122 L235 122 L222 150 L138 150 Z"
+                    fill="#D97706"
+                  />
+                  <path
+                    d="M148 122 Q180 98 212 122"
+                    stroke="#92400E"
+                    stroke-width="3"
+                    fill="none"
+                  />
+                  <circle cx="282" cy="134" r="14" fill="#F59E0B" />
+                  <polygon points="270,124 274,112 281,122" fill="#F59E0B" />
+                  <polygon points="283,122 290,112 294,124" fill="#F59E0B" />
+                  <circle cx="278" cy="133" r="1.8" fill="#2A1D15" />
+                  <circle cx="286" cy="133" r="1.8" fill="#2A1D15" />
+                </svg>
+                <span
+                  class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-white/90 text-xs font-bold text-espresso-900 shadow-sm"
+                >
+                  2-eskiz • Эскиз 2
+                </span>
+              </div>
+
+              <div class="p-6 space-y-3">
+                <h4 class="font-serif text-lg font-bold text-espresso-900">
+                  G'amxo'rlik • Забота о старших и животных
+                </h4>
+                <p
+                  id="sketch-2-ru"
+                  class="lang-ru text-sm font-semibold text-amberwarm-700 bg-amber-50/90 p-3 rounded-2xl border border-amber-200/70"
+                >
+                  «Каждое доброе дело ценно».
+                </p>
+                <p
+                  id="sketch-2-uz"
+                  class="lang-uz text-sm font-semibold text-sage-700 bg-sage-100/70 p-3 rounded-2xl border border-sage-200/70"
+                >
+                  «Har bir xayrli ish qadrlidir».
+                </p>
+                <div
+                  class="text-xs text-espresso-800/85 bg-cream-50 p-3.5 rounded-2xl border border-cream-200 space-y-1"
+                >
+                  <span class="font-bold text-espresso-900 block"
+                    >Chizish bo'yicha maslahat (1 o'quvchi uchun):</span
+                  >
+                  <span class="lang-ru block"
+                    >Изобрази корзину с фруктами, сердечко над ней и милого
+                    котёнка рядом — легко передать смысл заботы.</span
+                  >
+                  <span class="lang-uz block"
+                    >Mevali savat, uning ustida yurakcha va yonida kichik
+                    mushukcha chizing — g‘amxo‘rlik ma’nosi aniq
+                    ko‘rinadi.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-1 flex gap-2">
+              <button
+                type="button"
+                onclick="speakText('sketch-2-ru', 'ru-RU', this)"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amberwarm-700 font-semibold text-xs transition"
+              >
+                🔊 RU
+              </button>
+              <button
+                type="button"
+                onclick="speakText('sketch-2-uz', 'uz-UZ', this)"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold text-xs transition"
+              >
+                🔊 UZ
+              </button>
+            </div>
+          </article>
+
+          <article
+            class="card-hover bg-white rounded-3xl border border-cream-200 overflow-hidden flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="h-48 bg-gradient-to-b from-sage-100 via-cream-50 to-amber-100 relative flex items-center justify-center p-4"
+              >
+                <svg viewBox="0 0 360 170" class="w-full h-full">
+                  <circle
+                    cx="180"
+                    cy="85"
+                    r="42"
+                    fill="#FDE68A"
+                    opacity="0.6"
+                  />
+                  <path
+                    d="M125 112 Q152 104 180 114 Q208 104 235 112 L235 142 Q208 134 180 144 Q152 134 125 142 Z"
+                    fill="#FFFFFF"
+                    stroke="#92400E"
+                    stroke-width="2.5"
+                  />
+                  <line
+                    x1="180"
+                    y1="114"
+                    x2="180"
+                    y2="144"
+                    stroke="#92400E"
+                    stroke-width="2"
+                  />
+                  <polygon
+                    points="145,52 148,60 157,60 150,65 152,73 145,68 138,73 140,65 133,60 142,60"
+                    fill="#D97706"
+                  />
+                  <polygon
+                    points="215,52 218,60 227,60 220,65 222,73 215,68 208,73 210,65 203,60 212,60"
+                    fill="#2E6F65"
+                  />
+                </svg>
+                <span
+                  class="absolute top-3 left-3 px-3 py-1 rounded-xl bg-white/90 text-xs font-bold text-espresso-900 shadow-sm"
+                >
+                  3-eskiz • Эскиз 3
+                </span>
+              </div>
+
+              <div class="p-6 space-y-3">
+                <h4 class="font-serif text-lg font-bold text-espresso-900">
+                  Yaxshi so'z • Доброе слово и поддержка
+                </h4>
+                <p
+                  id="sketch-3-ru"
+                  class="lang-ru text-sm font-semibold text-amberwarm-700 bg-amber-50/90 p-3 rounded-2xl border border-amber-200/70"
+                >
+                  «Помогай ближнему, и добро вернётся».
+                </p>
+                <p
+                  id="sketch-3-uz"
+                  class="lang-uz text-sm font-semibold text-sage-700 bg-sage-100/70 p-3 rounded-2xl border border-sage-200/70"
+                >
+                  «Yaqiningga yordam ber, yaxshilik qaytadi».
+                </p>
+                <div
+                  class="text-xs text-espresso-800/85 bg-cream-50 p-3.5 rounded-2xl border border-cream-200 space-y-1"
+                >
+                  <span class="font-bold text-espresso-900 block"
+                    >Chizish bo'yicha maslahat (1 o'quvchi uchun):</span
+                  >
+                  <span class="lang-ru block"
+                    >Нарисуй раскрытую книгу и звёздочки тепла — символ добрых
+                    слов, знаний и поддержки друга.</span
+                  >
+                  <span class="lang-uz block"
+                    >Ochiq kitob va iliq yulduzchalar chizing — bu yaxshi so‘z,
+                    bilim va do‘stga ko‘mak ramzidir.</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-1 flex gap-2">
+              <button
+                type="button"
+                onclick="speakText('sketch-3-ru', 'ru-RU', this)"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-amber-100 hover:bg-amber-200 text-amberwarm-700 font-semibold text-xs transition"
+              >
+                🔊 RU
+              </button>
+              <button
+                type="button"
+                onclick="speakText('sketch-3-uz', 'uz-UZ', this)"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-sage-100 hover:bg-sage-200 text-sage-700 font-semibold text-xs transition"
+              >
+                🔊 UZ
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. CHEKLIST VA SERTIFIKAT -->
+      <section
+        class="bg-white rounded-3xl border border-cream-200 p-6 sm:p-10 shadow-sm"
+      >
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <div>
+              <span
+                class="px-3 py-1 rounded-full bg-amber-100 text-amberwarm-700 text-xs font-bold"
+              >
+                SOLO CHEKLIST • ЛИЧНЫЙ СПИСОК
+              </span>
+              <h3
+                class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900 mt-2"
+              >
+                Mening ezgu ishlarim • Мои добрые дела
+              </h3>
+              <p class="text-sm text-espresso-800/80 mt-1">
+                Bugun o‘zingiz bajaradigan amallarni belgilang va shaxsiy
+                sertifikatingizni yarating:
+              </p>
+            </div>
+
+            <div id="deeds-list" class="space-y-3">
+              <label
+                class="deed-item flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 hover:bg-cream-100/80 border border-cream-200 cursor-pointer transition select-none"
+              >
+                <input
+                  type="checkbox"
+                  class="deed-checkbox mt-1 w-5 h-5 rounded-lg accent-amberwarm-600 cursor-pointer"
+                  onchange="updateProgress()"
+                />
+                <div class="text-sm">
+                  <span class="lang-ru font-semibold text-espresso-900 block"
+                    >Помочь пожилому человеку или родителям по дому</span
+                  >
+                  <span class="lang-uz text-espresso-800/80 block"
+                    >Keksa insonga yoki ota-onamga uy ishlarida yordam
+                    berish</span
+                  >
+                </div>
+              </label>
+
+              <label
+                class="deed-item flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 hover:bg-cream-100/80 border border-cream-200 cursor-pointer transition select-none"
+              >
+                <input
+                  type="checkbox"
+                  class="deed-checkbox mt-1 w-5 h-5 rounded-lg accent-amberwarm-600 cursor-pointer"
+                  onchange="updateProgress()"
+                />
+                <div class="text-sm">
+                  <span class="lang-ru font-semibold text-espresso-900 block"
+                    >Посадить дерево, цветок или полить растения</span
+                  >
+                  <span class="lang-uz text-espresso-800/80 block"
+                    >Daraxt, gul ekish yoki o'simliklarga suv quyish</span
+                  >
+                </div>
+              </label>
+
+              <label
+                class="deed-item flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 hover:bg-cream-100/80 border border-cream-200 cursor-pointer transition select-none"
+              >
+                <input
+                  type="checkbox"
+                  class="deed-checkbox mt-1 w-5 h-5 rounded-lg accent-amberwarm-600 cursor-pointer"
+                  onchange="updateProgress()"
+                />
+                <div class="text-sm">
+                  <span class="lang-ru font-semibold text-espresso-900 block"
+                    >Покормить бездомных животных или птиц</span
+                  >
+                  <span class="lang-uz text-espresso-800/80 block"
+                    >Qarovsiz hayvonlar yoki qushlarga don va ovqat berish</span
+                  >
+                </div>
+              </label>
+
+              <label
+                class="deed-item flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 hover:bg-cream-100/80 border border-cream-200 cursor-pointer transition select-none"
+              >
+                <input
+                  type="checkbox"
+                  class="deed-checkbox mt-1 w-5 h-5 rounded-lg accent-amberwarm-600 cursor-pointer"
+                  onchange="updateProgress()"
+                />
+                <div class="text-sm">
+                  <span class="lang-ru font-semibold text-espresso-900 block"
+                    >Поддержать одноклассника добрым словом</span
+                  >
+                  <span class="lang-uz text-espresso-800/80 block"
+                    >Sinfdoshimni shirin so'z bilan qo'llab-quvvatlash</span
+                  >
+                </div>
+              </label>
+
+              <label
+                class="deed-item flex items-start gap-3.5 p-4 rounded-2xl bg-cream-50 hover:bg-cream-100/80 border border-cream-200 cursor-pointer transition select-none"
+              >
+                <input
+                  type="checkbox"
+                  class="deed-checkbox mt-1 w-5 h-5 rounded-lg accent-amberwarm-600 cursor-pointer"
+                  onchange="updateProgress()"
+                />
+                <div class="text-sm">
+                  <span class="lang-ru font-semibold text-espresso-900 block"
+                    >Убрать мусор во дворе или в классе</span
+                  >
+                  <span class="lang-uz text-espresso-800/80 block"
+                    >Hovli yoki sinf xonasini ozoda tutish</span
+                  >
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <div
+            class="lg:col-span-5 bg-gradient-to-b from-cream-100 to-amber-50 rounded-3xl p-6 border-2 border-dashed border-amber-300 flex flex-col justify-between space-y-6"
+          >
+            <div class="text-center space-y-2">
+              <div
+                class="w-12 h-12 mx-auto rounded-full bg-sage-600 text-white flex items-center justify-center shadow-sm"
+              >
+                <svg
+                  class="w-6 h-6"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                  />
+                </svg>
+              </div>
+              <h4 class="font-serif text-xl font-bold text-espresso-900">
+                Solo Taqdimotchi Sertifikati
+              </h4>
+              <p class="text-xs text-espresso-800/75">
+                Сертификат участника проекта
+              </p>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-semibold">
+                <span>Bajarish rejasi:</span>
+                <span id="progress-text" class="text-amberwarm-700"
+                  >0 / 5 tanlandi</span
+                >
+              </div>
+              <div
+                class="w-full h-3 bg-white rounded-full overflow-hidden border border-cream-300"
+              >
+                <div
+                  id="progress-bar"
+                  class="h-full bg-gradient-to-r from-amber-500 to-sage-600 transition-all duration-300"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label
+                for="student-name"
+                class="block text-xs font-semibold text-espresso-900"
+              >
+                Ism-familiyangiz (Ваше имя и фамилия):
+              </label>
+              <input
+                type="text"
+                id="student-name"
+                placeholder="Masalan: Karimova Madina"
+                class="w-full px-4 py-3 rounded-2xl bg-white border border-cream-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500"
+              />
+            </div>
+
+            <div
+              class="bg-white/90 p-4 rounded-2xl border border-cream-200 text-center space-y-2"
+            >
+              <span
+                class="text-[11px] font-bold uppercase tracking-wider text-sage-700"
+                >Kun hikmati • Цитата дня</span
+              >
+              <p
+                id="daily-quote"
+                class="font-serif italic text-sm text-espresso-900"
+              >
+                «Доброта — это солнце, которое согревает душу человека». /
+                «Yaxshilik — inson qalbini isituvchi quyoshdir».
+              </p>
+              <button
+                type="button"
+                onclick="nextQuote()"
+                class="text-xs font-semibold text-amberwarm-600 hover:underline pt-1"
+              >
+                ↻ Boshqa hikmat / Другая цитата
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onclick="openCertificate()"
+              class="w-full py-3.5 px-5 rounded-2xl bg-espresso-900 hover:bg-espresso-800 text-white font-semibold text-sm shadow-md transition active:scale-95"
+            >
+              🎓 Shaxsiy sertifikatni ochish
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-cream-200 bg-cream-100/60 py-8 mt-12">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-2">
+        <p class="font-serif font-bold text-espresso-900">
+          «Искусство несёт добро» — «San'at ezgulik ulashadi»
+        </p>
+        <p class="text-xs text-espresso-800/70">
+          Yakka o‘quvchi loyihasi uchun tayyorlandi • Darslik 58-bet
+        </p>
+      </div>
+    </footer>
+
+    <!-- SERTIFIKAT MODAL -->
+    <div
+      id="cert-modal"
+      onclick="if (event.target === this) closeCertificate();"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-950/60 backdrop-blur-sm p-4"
+    >
+      <div
+        id="cert-print-zone"
+        class="bg-cream-50 max-w-lg w-full rounded-3xl border-4 border-amber-400 p-6 sm:p-8 shadow-2xl relative text-center space-y-5"
+      >
+        <button
+          type="button"
+          onclick="closeCertificate()"
+          aria-label="Yopish"
+          class="no-print absolute top-4 right-4 w-9 h-9 rounded-full bg-cream-200 hover:bg-cream-300 flex items-center justify-center text-espresso-900 font-bold transition"
+        >
+          ✕
+        </button>
+
+        <div class="space-y-1">
+          <span
+            class="text-xs font-bold uppercase tracking-widest text-amberwarm-600"
+            >Solo Taqdimot • Учебный проект</span
+          >
+          <h3
+            class="font-serif text-2xl sm:text-3xl font-bold text-espresso-900"
+          >
+            СЕРТИФИКАТ ДОБРОТЫ
+          </h3>
+          <p class="text-xs font-semibold text-sage-700">
+            «Искусство несёт добро — San'at ezgulik ulashadi»
+          </p>
+        </div>
+
+        <div class="py-4 border-y border-cream-300 space-y-2">
+          <p class="text-xs text-espresso-800/75">
+            Ushbu sertifikat egasi / Награждается:
+          </p>
+          <p
+            id="cert-display-name"
+            class="font-serif text-2xl font-bold text-amberwarm-700"
+          >
+            Faol O'quvchi
+          </p>
+          <p
+            id="cert-display-deeds"
+            class="text-xs sm:text-sm text-espresso-800"
+          >
+            Loyihani yakka o‘zi tayyorladi va taqdim etdi!
+          </p>
+        </div>
+
+        <p
+          id="cert-display-quote"
+          class="font-serif italic text-sm text-espresso-900"
+        >
+          «Доброта — это солнце, которое согревает душу человека». / «Yaxshilik
+          — inson qalbini isituvchi quyoshdir».
+        </p>
+
+        <div class="no-print flex flex-wrap gap-3 pt-2">
+          <button
+            type="button"
+            onclick="window.print()"
+            class="flex-1 py-3 px-4 rounded-2xl bg-amberwarm-600 hover:bg-amberwarm-700 text-white font-semibold text-xs sm:text-sm transition"
+          >
+            🖨 Chop etish / Печать
+          </button>
+          <button
+            type="button"
+            onclick="closeCertificate()"
+            class="flex-1 py-3 px-4 rounded-2xl bg-cream-200 hover:bg-cream-300 text-espresso-900 font-semibold text-xs sm:text-sm transition"
+          >
+            Yopish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUFLYOR MODAL -->
+    <div
+      id="prompter-modal"
+      onclick="if (event.target === this) closeTeleprompter();"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-espresso-950/80 backdrop-blur-md p-4"
+    >
+      <div
+        class="bg-espresso-900 text-cream-50 max-w-2xl w-full rounded-3xl border border-amber-500/40 p-6 sm:p-8 shadow-2xl space-y-5"
+      >
+        <div
+          class="flex items-center justify-between gap-3 border-b border-cream-200/15 pb-4"
+        >
+          <div>
+            <span
+              class="text-xs font-bold uppercase tracking-wider text-amber-400"
+              >Sahnada o'qish yordamchisi</span
+            >
+            <h3 class="font-serif text-xl sm:text-2xl font-bold">
+              Suflyor rejimi • Телепромптер
+            </h3>
+          </div>
+          <button
+            type="button"
+            onclick="closeTeleprompter()"
+            aria-label="Yopish"
+            class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white font-bold transition"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex gap-2">
+            <button
+              type="button"
+              onclick="setPrompterLang('ru')"
+              id="prompter-btn-ru"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-amberwarm-600 text-white"
+            >
+              Русский
+            </button>
+            <button
+              type="button"
+              onclick="setPrompterLang('uz')"
+              id="prompter-btn-uz"
+              class="px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-cream-100 hover:bg-white/20"
+            >
+              O'zbekcha
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 text-xs">
+            <button
+              type="button"
+              onclick="changePrompterFont(-2)"
+              class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-bold"
+              title="Shriftni kichraytirish"
+            >
+              A-
+            </button>
+            <button
+              type="button"
+              onclick="changePrompterFont(2)"
+              class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-bold"
+              title="Shriftni kattalashtirish"
+            >
+              A+
+            </button>
+            <button
+              type="button"
+              onclick="toggleAutoScroll()"
+              id="autoscroll-btn"
+              class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-semibold"
+            >
+              Avto-scroll: O‘chiq
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="prompter-text"
+          style="font-size: 22px"
+          class="leading-relaxed font-medium text-cream-50 bg-black/25 p-5 rounded-2xl border border-white/10 max-h-72 overflow-y-auto"
+        ></div>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <button
+            type="button"
+            onclick="speakPrompter()"
+            class="flex-1 py-3 px-4 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm transition"
+          >
+            🔊 Ovozda eshitish
+          </button>
+          <button
+            type="button"
+            onclick="stopSpeech()"
+            class="py-3 px-4 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm transition"
+          >
+            ⏹ To'xtatish
+          </button>
+          <button
+            type="button"
+            onclick="closeTeleprompter()"
+            class="py-3 px-4 rounded-2xl bg-cream-200 text-espresso-900 font-semibold text-sm transition"
+          >
+            Yopish
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const speechVariants = {
+        short: {
+          ru: "Проект «Искусство несёт добро» учит нас замечать тепло в простых делах. Помощь близким, забота о природе и доброе слово делают каждый день светлее.",
+          uz: "«San’at ezgulik ulashadi» loyihasi oddiy ishlardagi mehrni ko‘rishga o‘rgatadi. Yaqinlarga ko‘mak, tabiatga g‘amxo‘rlik va yaxshi so‘z har bir kunni yoritadi.",
+        },
+        medium: {
+          ru: "Проект «Искусство несёт добро» напоминает нам о том, что даже простые повседневные поступки способны приносить радость окружающим. Доброта проявляется не только в больших делах, но и в небольшом внимании и заботе. Помощь старшим, забота о природе, поддержка тех, кто в этом нуждается, или просто доброе слово укрепляют доверие и тепло между людьми. Каждое хорошее дело служит примером и делает мир светлее и добрее.",
+          uz: "«San’at ezgulik ulashadi» loyihasi bizga eng oddiy kundalik ishlar ham atrofimizdagilarga quvonch ulasha olishini eslatadi. Yaxshilik faqat katta ishlarda emas, balki kichik e’tibor va g‘amxo‘rlikda ham namoyon bo‘ladi. Kattalarga yordam berish, tabiatga g‘amxo‘rlik qilish, muhtojlarni qo‘llab-quvvatlash yoki shunchaki yaxshi so‘z aytish insonlar o‘rtasida ishonch va mehrni mustahkamlaydi. Har bir ezgu ish o‘rnak bo‘ladi va dunyoni yanada yorug‘roq hamda mehribonroq qiladi.",
+        },
+        full: {
+          ru: "Здравствуйте! Сегодня я представляю проект «Искусство несёт добро». Он напоминает нам о том, что даже простые повседневные поступки способны приносить радость окружающим. Доброта проявляется не только в больших делах, но и в небольшом внимании и заботе. Помощь старшим, забота о природе, поддержка тех, кто в этом нуждается, или просто доброе слово укрепляют доверие и тепло между людьми. Через рисунок и слово мы делимся светом. Каждое хорошее дело служит примером и делает мир светлее и добрее.",
+          uz: "Assalomu alaykum! Bugun men «San’at ezgulik ulashadi» loyihasini taqdim etaman. U bizga eng oddiy kundalik ishlar ham atrofimizdagilarga quvonch ulasha olishini eslatadi. Yaxshilik faqat katta ishlarda emas, balki kichik e’tibor va g‘amxo‘rlikda ham namoyon bo‘ladi. Kattalarga yordam berish, tabiatga g‘amxo‘rlik qilish, muhtojlarni qo‘llab-quvvatlash yoki shunchaki yaxshi so‘z aytish insonlar o‘rtasida ishonch va mehrni mustahkamlaydi. Tasvir va so‘z orqali biz yorug‘lik ulashamiz. Har bir ezgu ish o‘rnak bo‘ladi va dunyoni yanada yorug‘roq hamda mehribonroq qiladi.",
+        },
+      };
+
+      const quotes = [
+        "«Доброта — это солнце, которое согревает душу человека». / «Yaxshilik — inson qalbini isituvchi quyoshdir».",
+        "«Мир строится на добрых делах». / «Dunyo ezgu ishlar ustiga quriladi».",
+        "«Делай добро, не требуя награды». / «Yaxshilik qil, evaziga hech narsa kutma».",
+        "«Каждое доброе дело ценно». / «Har bir xayrli ish qadrlidir».",
+        "«Искусство пробуждает в людях самые светлые чувства». / «San'at insonlarda eng yorug' tuyg'ularni uyg'otadi».",
+      ];
+
+      let activeSpeechMode = "medium";
+      let prompterLang = "ru";
+      let prompterFontSize = 22;
+      let autoScrollTimer = null;
+      let quoteIndex = 0;
+
+      function setSpeechMode(mode) {
+        if (!speechVariants[mode]) return;
+        activeSpeechMode = mode;
+
+        document.getElementById("main-ru").innerText = speechVariants[mode].ru;
+        document.getElementById("main-uz").innerText = speechVariants[mode].uz;
+
+        document.querySelectorAll(".speech-mode-btn").forEach((btn) => {
+          btn.classList.remove(
+            "bg-espresso-900",
+            "text-white",
+            "border-espresso-900",
+          );
+          btn.classList.add(
+            "bg-white",
+            "text-espresso-800",
+            "border-cream-300",
+          );
+        });
+
+        const activeBtn = document.getElementById(`mode-${mode}`);
+        if (activeBtn) {
+          activeBtn.classList.add(
+            "bg-espresso-900",
+            "text-white",
+            "border-espresso-900",
+          );
+          activeBtn.classList.remove(
+            "bg-white",
+            "text-espresso-800",
+            "border-cream-300",
+          );
+        }
+
+        initSpeechStats();
+        refreshPrompterText();
+        showToast(`Nutq uzunligi: ${mode.toUpperCase()}`);
+      }
+
+      function updateRateLabel() {
+        const slider = document.getElementById("speech-rate");
+        const label = document.getElementById("rate-label");
+        if (slider && label) {
+          label.innerText = `${parseFloat(slider.value).toFixed(2)}x`;
+        }
+      }
+
+      function setLanguage(mode) {
+        const ruElements = document.querySelectorAll(".lang-ru");
+        const uzElements = document.querySelectorAll(".lang-uz");
+
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.classList.remove("bg-white", "text-espresso-900", "shadow-sm");
+          btn.classList.add("text-espresso-800");
+        });
+
+        const activeBtn = document.getElementById(`btn-lang-${mode}`);
+        if (activeBtn) {
+          activeBtn.classList.add("bg-white", "text-espresso-900", "shadow-sm");
+          activeBtn.classList.remove("text-espresso-800");
+        }
+
+        ruElements.forEach((el) =>
+          el.classList.toggle("hidden", mode === "uz"),
+        );
+        uzElements.forEach((el) =>
+          el.classList.toggle("hidden", mode === "ru"),
+        );
+      }
+
+      function speakText(elementId, langCode, btnElement) {
+        if (!("speechSynthesis" in window)) {
+          showToast(
+            "Brauzeringiz ovozli o'qishni qo'llab-quvvatlamaydi.",
+            "error",
+          );
+          return;
+        }
+
+        const textElement = document.getElementById(elementId);
+        if (!textElement) return;
+        const text = textElement.innerText.trim();
+        if (!text) return;
+
+        window.speechSynthesis.cancel();
+        document
+          .querySelectorAll(".speaking-indicator")
+          .forEach((el) => el.classList.remove("speaking-indicator"));
+
+        const utterance = new SpeechSynthesisUtterance(text);
+        const voices = window.speechSynthesis.getVoices();
+        const rateSlider = document.getElementById("speech-rate");
+        utterance.rate = rateSlider ? parseFloat(rateSlider.value) : 0.95;
+
+        let feedbackMsg = "";
+
+        if (langCode === "ru-RU") {
+          utterance.lang = "ru-RU";
+          const ruVoice = voices.find((v) =>
+            v.lang.toLowerCase().startsWith("ru"),
+          );
+          if (ruVoice) utterance.voice = ruVoice;
+          feedbackMsg = "🔊 Rus tilida o'qilmoqda...";
+        } else {
+          const uzVoice = voices.find((v) =>
+            v.lang.toLowerCase().startsWith("uz"),
+          );
+          const trVoice = voices.find((v) =>
+            v.lang.toLowerCase().startsWith("tr"),
+          );
+          if (uzVoice) {
+            utterance.voice = uzVoice;
+            utterance.lang = uzVoice.lang;
+            feedbackMsg = "🔊 O'zbek tilida o'qilmoqda...";
+          } else if (trVoice) {
+            utterance.voice = trVoice;
+            utterance.lang = trVoice.lang;
+            feedbackMsg = "🔊 O'zbekcha matn yaqin ovozda o'qilmoqda...";
+          } else {
+            utterance.lang = "ru-RU";
+            feedbackMsg =
+              "🔊 O'zbekcha ovoz topilmadi, zahira ovozda o'qilmoqda...";
+          }
+        }
+
+        utterance.onstart = () => {
+          if (btnElement) btnElement.classList.add("speaking-indicator");
+          showToast(feedbackMsg);
+        };
+
+        const cleanup = () => {
+          if (btnElement) btnElement.classList.remove("speaking-indicator");
+        };
+        utterance.onend = cleanup;
+        utterance.onerror = cleanup;
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      function stopSpeech() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          document
+            .querySelectorAll(".speaking-indicator")
+            .forEach((el) => el.classList.remove("speaking-indicator"));
+        }
+        stopAutoScroll();
+        showToast("Ovozli o'qish to'xtatildi.");
+      }
+
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.onvoiceschanged = () => {
+          window.speechSynthesis.getVoices();
+        };
+      }
+
+      async function copyPlainText(text, successMsg) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const textarea = document.createElement("textarea");
+            textarea.value = text;
+            textarea.style.position = "fixed";
+            textarea.style.opacity = "0";
+            document.body.appendChild(textarea);
+            textarea.select();
+            document.execCommand("copy");
+            document.body.removeChild(textarea);
+          }
+          showToast(successMsg);
+        } catch {
+          showToast("Nusxalashda xatolik yuz berdi.", "error");
+        }
+      }
+
+      function copyElementText(elementId) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        copyPlainText(el.innerText.trim(), "✅ Matn nusxalandi!");
+      }
+
+      function copyBothSpeeches() {
+        const ruText = document.getElementById("main-ru").innerText.trim();
+        const uzText = document.getElementById("main-uz").innerText.trim();
+        const combined = `РУССКИЙ:\n${ruText}\n\nO'ZBEKCHA:\n${uzText}`;
+        copyPlainText(combined, "✅ RU va UZ nutqlar birga nusxalandi!");
+      }
+
+      function updateProgress() {
+        const checkboxes = document.querySelectorAll(".deed-checkbox");
+        const total = checkboxes.length;
+        let checkedCount = 0;
+
+        checkboxes.forEach((cb) => {
+          const parent = cb.closest(".deed-item");
+          if (cb.checked) {
+            checkedCount++;
+            parent.classList.add("bg-sage-100/70", "border-sage-300");
+            parent.classList.remove("bg-cream-50");
+          } else {
+            parent.classList.remove("bg-sage-100/70", "border-sage-300");
+            parent.classList.add("bg-cream-50");
+          }
+        });
+
+        const percentage = Math.round((checkedCount / total) * 100);
+        document.getElementById("progress-bar").style.width = `${percentage}%`;
+        document.getElementById("progress-text").innerText =
+          `${checkedCount} / ${total} tanlandi`;
+      }
+
+      function nextQuote() {
+        quoteIndex = (quoteIndex + 1) % quotes.length;
+        document.getElementById("daily-quote").innerText = quotes[quoteIndex];
+      }
+
+      function openCertificate() {
+        const nameInput = document.getElementById("student-name").value.trim();
+        const checkedCount = document.querySelectorAll(
+          ".deed-checkbox:checked",
+        ).length;
+
+        document.getElementById("cert-display-name").innerText =
+          nameInput || "Faol O'quvchi (Активный ученик)";
+
+        document.getElementById("cert-display-deeds").innerText =
+          checkedCount > 0
+            ? `Bugun ${checkedCount} ta ezgu ishni bajarishga va'da berdi! (Выбрано добрых дел: ${checkedCount})`
+            : `«Искусство несёт добро» loyihasining faol ishtirokchisi!`;
+
+        document.getElementById("cert-display-quote").innerText =
+          quotes[quoteIndex];
+
+        const modal = document.getElementById("cert-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeCertificate() {
+        const modal = document.getElementById("cert-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      // Suflyor funksiyalari
+      function openTeleprompter() {
+        refreshPrompterText();
+        const modal = document.getElementById("prompter-modal");
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+      }
+
+      function closeTeleprompter() {
+        stopAutoScroll();
+        const modal = document.getElementById("prompter-modal");
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function setPrompterLang(lang) {
+        prompterLang = lang;
+        const ruBtn = document.getElementById("prompter-btn-ru");
+        const uzBtn = document.getElementById("prompter-btn-uz");
+        if (lang === "ru") {
+          ruBtn.className =
+            "px-4 py-2 rounded-xl text-xs font-bold bg-amberwarm-600 text-white";
+          uzBtn.className =
+            "px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-cream-100 hover:bg-white/20";
+        } else {
+          uzBtn.className =
+            "px-4 py-2 rounded-xl text-xs font-bold bg-sage-600 text-white";
+          ruBtn.className =
+            "px-4 py-2 rounded-xl text-xs font-bold bg-white/10 text-cream-100 hover:bg-white/20";
+        }
+        refreshPrompterText();
+      }
+
+      function refreshPrompterText() {
+        const target = document.getElementById("prompter-text");
+        if (!target) return;
+        target.scrollTop = 0;
+        target.innerText = speechVariants[activeSpeechMode][prompterLang];
+      }
+
+      function changePrompterFont(delta) {
+        prompterFontSize = Math.min(36, Math.max(16, prompterFontSize + delta));
+        document.getElementById("prompter-text").style.fontSize =
+          `${prompterFontSize}px`;
+      }
+
+      function stopAutoScroll() {
+        if (autoScrollTimer) {
+          clearInterval(autoScrollTimer);
+          autoScrollTimer = null;
+        }
+        const btn = document.getElementById("autoscroll-btn");
+        if (btn) btn.innerText = "Avto-scroll: O‘chiq";
+      }
+
+      function toggleAutoScroll() {
+        const btn = document.getElementById("autoscroll-btn");
+        const box = document.getElementById("prompter-text");
+        if (autoScrollTimer) {
+          stopAutoScroll();
+          return;
+        }
+        if (btn) btn.innerText = "Avto-scroll: Yoniq";
+        autoScrollTimer = setInterval(() => {
+          if (box.scrollTop + box.clientHeight >= box.scrollHeight - 2) {
+            stopAutoScroll();
+          } else {
+            box.scrollTop += 1;
+          }
+        }, 45);
+      }
+
+      function speakPrompter() {
+        speakText(
+          "prompter-text",
+          prompterLang === "ru" ? "ru-RU" : "uz-UZ",
+          null,
+        );
+      }
+
+      function initSpeechStats() {
+        const ruEl = document.getElementById("main-ru");
+        const uzEl = document.getElementById("main-uz");
+        if (ruEl) {
+          const words = ruEl.innerText.trim().split(/\s+/).length;
+          const sec = Math.max(15, Math.round((words / 115) * 60));
+          const el = document.getElementById("speech-stats-ru");
+          if (el) el.innerText = `RU: ${words} so'z • ~${sec} soniya o'qish`;
+        }
+        if (uzEl) {
+          const words = uzEl.innerText.trim().split(/\s+/).length;
+          const sec = Math.max(15, Math.round((words / 105) * 60));
+          const el = document.getElementById("speech-stats-uz");
+          if (el) el.innerText = `UZ: ${words} so'z • ~${sec} soniya o'qish`;
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", initSpeechStats);
+      window.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeCertificate();
+          closeTeleprompter();
+        }
+      });
+
+      function showToast(message, type = "info") {
+        const container = document.getElementById("toast-container");
+        const toast = document.createElement("div");
+        toast.className = `px-4 py-3 rounded-2xl shadow-lg text-xs sm:text-sm font-medium transition-all transform translate-y-2 opacity-0 ${
+          type === "error"
+            ? "bg-red-600 text-white"
+            : "bg-espresso-900 text-cream-50"
+        }`;
+        toast.innerText = message;
+        container.appendChild(toast);
+
+        requestAnimationFrame(() => {
+          toast.classList.remove("translate-y-2", "opacity-0");
+        });
+
+        setTimeout(() => {
+          toast.classList.add("opacity-0", "translate-y-2");
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
